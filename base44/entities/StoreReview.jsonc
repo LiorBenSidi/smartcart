@@ -1,0 +1,54 @@
+{
+  "name": "StoreReview",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "type": "string",
+      "relation": {
+        "entity": "Store",
+        "field": "id"
+      },
+      "description": "The store being reviewed"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Rating from 1 to 5 stars"
+    },
+    "comment": {
+      "type": "string",
+      "description": "Optional review text"
+    },
+    "user_display_name": {
+      "type": "string",
+      "description": "Display name of the reviewer"
+    },
+    "review_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Custom date for the review"
+    }
+  },
+  "required": [
+    "store_id",
+    "rating"
+  ],
+  "rls": {
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

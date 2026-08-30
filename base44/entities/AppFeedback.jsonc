@@ -1,0 +1,35 @@
+{
+  "name": "AppFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "suggestion",
+        "bug",
+        "other"
+      ],
+      "default": "suggestion"
+    },
+    "message": {
+      "type": "string",
+      "description": "Feedback message"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "read",
+        "archived"
+      ],
+      "default": "new"
+    }
+  },
+  "required": [
+    "user_id",
+    "message"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "ReceiptItem",
+  "type": "object",
+  "properties": {
+    "receipt_id": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Refers to CanonicalProduct"
+    },
+    "store_chain_id": {
+      "type": "string"
+    },
+    "purchased_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "line_total": {
+      "type": "number"
+    },
+    "name": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "total": {
+      "type": "number"
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "user_confirmed": {
+      "type": "boolean"
+    },
+    "needs_review": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "receipt_id"
+  ]
+}

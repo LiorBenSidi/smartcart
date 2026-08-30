@@ -1,0 +1,45 @@
+{
+  "name": "SystemValidationResult",
+  "type": "object",
+  "properties": {
+    "run_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "WARNING"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "results": {
+      "type": "object",
+      "description": "Detailed breakdown per module (Wave 0, 1, 2, Time-based)"
+    },
+    "triggered_by": {
+      "type": "string",
+      "description": "User email or 'system'"
+    }
+  },
+  "required": [
+    "run_at",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

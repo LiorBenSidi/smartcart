@@ -1,0 +1,72 @@
+{
+  "name": "Promotion",
+  "type": "object",
+  "properties": {
+    "chain_id": {
+      "type": "string",
+      "description": "Foreign key - references Chain.id"
+    },
+    "store_id": {
+      "type": "string",
+      "description": "Foreign key - references Store.id (optional, if store-specific)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Promotion name"
+    },
+    "description": {
+      "type": "string",
+      "description": "Promotion description"
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "fixed_amount",
+        "percentage",
+        "multi_buy",
+        "other"
+      ],
+      "description": "Type of discount"
+    },
+    "discount_value": {
+      "type": "number",
+      "description": "Discount value (amount or percentage)"
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Promotion start date"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Promotion end date"
+    }
+  },
+  "required": [
+    "chain_id",
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

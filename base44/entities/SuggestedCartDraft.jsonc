@@ -1,0 +1,71 @@
+{
+  "name": "SuggestedCartDraft",
+  "type": "object",
+  "properties": {
+    "generated_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date for which suggestions are generated (YYYY-MM-DD)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "accepted",
+        "dismissed"
+      ],
+      "default": "draft",
+      "description": "Status of the suggestion draft"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "product_id": {
+            "type": "string"
+          },
+          "product_name": {
+            "type": "string"
+          },
+          "suggested_qty": {
+            "type": "number"
+          },
+          "reason_type": {
+            "type": "string",
+            "enum": [
+              "Weekly",
+              "Restock",
+              "Weekly+Restock",
+              "Collaborative",
+              "Hybrid"
+            ]
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "evidence": {
+            "type": "object"
+          }
+        }
+      },
+      "description": "List of suggested items with reasons"
+    },
+    "note": {
+      "type": "string",
+      "description": "System note (e.g. Not enough data)"
+    }
+  },
+  "required": [
+    "generated_date",
+    "items"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

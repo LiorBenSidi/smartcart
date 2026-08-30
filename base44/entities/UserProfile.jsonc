@@ -1,0 +1,109 @@
+{
+  "name": "UserProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who created this profile"
+    },
+    "profile_picture": {
+      "type": "string"
+    },
+    "budget_focus": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "save_money",
+        "balanced",
+        "health_focused"
+      ],
+      "default": "medium",
+      "description": "Price sensitivity"
+    },
+    "monthly_budget": {
+      "type": "number",
+      "description": "Target monthly grocery budget"
+    },
+    "age_range": {
+      "type": "string",
+      "description": "User's age range"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Role in household/life stage"
+    },
+    "kosher_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "basic",
+        "strict",
+        "basic_kosher",
+        "strict_kosher",
+        "glatt_kosher",
+        "mehadrin"
+      ],
+      "default": "none"
+    },
+    "diet": {
+      "type": "string",
+      "enum": [
+        "none",
+        "vegetarian",
+        "vegan",
+        "gluten_free",
+        "lactose_free"
+      ],
+      "default": "none"
+    },
+    "household_size": {
+      "type": "number",
+      "default": 1
+    },
+    "allergies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "e.g. peanuts, eggs, milk"
+    },
+    "preferred_store_chains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dietary_restrictions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allergen_avoid_list": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kashrut_level": {
+      "type": "string"
+    },
+    "health_preferences": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_admin": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Chain",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Chain name"
+    },
+    "external_chain_code": {
+      "type": "string",
+      "description": "External ID from price feed"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "URL to chain's logo"
+    },
+    "website_url": {
+      "type": "string",
+      "description": "Chain's website URL"
+    },
+    "description": {
+      "type": "string",
+      "description": "Brief description of the chain"
+    },
+    "chain_type": {
+      "type": "string",
+      "enum": [
+        "supermarket",
+        "discount_store",
+        "premium_store",
+        "organic_store",
+        "kosher_store",
+        "convenience_store"
+      ],
+      "description": "Type/category of the chain"
+    }
+  },
+  "required": [
+    "name",
+    "external_chain_code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

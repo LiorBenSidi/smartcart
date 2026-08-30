@@ -1,0 +1,65 @@
+{
+  "name": "SavedCart",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the saved cart list"
+    },
+    "store_id": {
+      "type": "string",
+      "description": "Store where this cart was created"
+    },
+    "store_name": {
+      "type": "string",
+      "description": "Store name at time of saving"
+    },
+    "items": {
+      "type": "array",
+      "description": "Cart items with prices at time of saving",
+      "items": {
+        "type": "object",
+        "properties": {
+          "gtin": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total cart value at time of saving"
+    },
+    "total_items": {
+      "type": "number",
+      "description": "Total number of items"
+    }
+  },
+  "required": [
+    "name",
+    "items"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "name": "Product",
+  "type": "object",
+  "properties": {
+    "gtin": {
+      "type": "string",
+      "description": "Product GTIN/barcode"
+    },
+    "canonical_name": {
+      "type": "string",
+      "description": "Standardized product name"
+    },
+    "category": {
+      "type": "string"
+    },
+    "attributes": {
+      "type": "object"
+    },
+    "dietary_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kosher_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kosher_level": {
+      "type": "string",
+      "enum": [
+        "none",
+        "basic_kosher",
+        "strict_kosher",
+        "glatt_kosher",
+        "mehadrin"
+      ],
+      "description": "Kosher certification level"
+    },
+    "brand_name": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "is_vegan": {
+      "type": "boolean"
+    },
+    "is_gluten_free": {
+      "type": "boolean"
+    },
+    "is_kosher": {
+      "type": "boolean"
+    },
+    "is_organic": {
+      "type": "boolean"
+    },
+    "allergen_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of allergens (Gluten, Nuts, Soy, Fish, Wheat, Lactose, Peanuts, Eggs, Shellfish, Sesame)"
+    },
+    "chain_id": {
+      "type": "string",
+      "description": "Foreign key - references Chain.id"
+    },
+    "store_id": {
+      "type": "string",
+      "description": "Foreign key - references Store.id (optional for store-specific overrides)"
+    },
+    "chain_item_code": {
+      "type": "string",
+      "description": "Chain's internal product code"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Chain-specific display name"
+    },
+    "current_price": {
+      "type": "number",
+      "description": "Current item price"
+    },
+    "unit_price": {
+      "type": "number",
+      "description": "Price per unit of measure"
+    },
+    "currency_code": {
+      "type": "string",
+      "default": "ILS",
+      "description": "Currency code"
+    },
+    "allow_discount": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether discounts are allowed"
+    },
+    "price_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the price was last updated"
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "in_stock",
+        "out_of_stock",
+        "limited",
+        "discontinued"
+      ],
+      "default": "in_stock",
+      "description": "Product availability"
+    },
+    "enrichment_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "completed",
+        "failed",
+        "skipped"
+      ],
+      "default": "completed",
+      "description": "Status of background AI enrichment"
+    }
+  },
+  "required": [
+    "gtin",
+    "canonical_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

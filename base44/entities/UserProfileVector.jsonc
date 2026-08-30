@@ -1,0 +1,34 @@
+{
+  "name": "UserProfileVector",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "vector_json": {
+      "type": "object",
+      "description": "Category/product-frequency embeddings or normalized feature weights"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "receipt_count_cached": {
+      "type": "number",
+      "description": "Cached count of receipts for the user"
+    }
+  },
+  "required": [
+    "user_id",
+    "vector_json",
+    "updated_at"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

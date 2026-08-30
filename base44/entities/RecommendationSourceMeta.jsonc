@@ -1,0 +1,47 @@
+{
+  "name": "RecommendationSourceMeta",
+  "type": "object",
+  "properties": {
+    "recommendation_id": {
+      "type": "string",
+      "description": "ID of the related recommendation or insight"
+    },
+    "user_id": {
+      "type": "string"
+    },
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "SELF",
+        "COLLAB",
+        "HYBRID"
+      ]
+    },
+    "weights_json": {
+      "type": "object",
+      "description": "{self:0.7, collab:0.3} when hybrid"
+    },
+    "reason_short": {
+      "type": "string",
+      "description": "Non-sensitive reason for the recommendation"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "recommendation_id",
+    "user_id",
+    "source_type",
+    "reason_short"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "SmartTipFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User who provided feedback"
+    },
+    "tip_type": {
+      "type": "string",
+      "description": "Type of the tip (money_saving, health_dietary, discovery)"
+    },
+    "tip_message_snippet": {
+      "type": "string",
+      "description": "First few words or hash of the tip message for identification"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "like",
+        "dislike"
+      ],
+      "description": "User feedback action"
+    },
+    "full_message": {
+      "type": "string",
+      "description": "Full text of the tip"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "tip_type",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

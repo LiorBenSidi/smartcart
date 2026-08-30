@@ -1,0 +1,34 @@
+{
+  "name": "RecommendationRun",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "context_store_chain_id": {
+      "type": "string"
+    },
+    "context_region": {
+      "type": "string"
+    },
+    "algorithm": {
+      "type": "string",
+      "enum": [
+        "cf_profile_cold_start",
+        "cf_behavior_warm_start",
+        "hybrid_cf"
+      ]
+    },
+    "model_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "algorithm"
+  ]
+}

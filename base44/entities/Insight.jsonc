@@ -1,0 +1,59 @@
+{
+  "name": "Insight",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user this insight is for"
+    },
+    "type": {
+      "type": "string",
+      "description": "Type of insight (e.g., PriceSpike, TopSpendDriver, savings_plan, reminder)"
+    },
+    "title": {
+      "type": "string",
+      "description": "Short, human-readable title for the insight"
+    },
+    "message": {
+      "type": "string",
+      "description": "Detailed message explaining the insight"
+    },
+    "metrics_json": {
+      "type": "object",
+      "description": "JSON object containing underlying metrics or data for the insight"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional: when the insight should no longer be shown"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "dismissed",
+        "pending",
+        "completed"
+      ],
+      "default": "active",
+      "description": "Current status of the insight"
+    },
+    "potential_savings": {
+      "type": "number",
+      "description": "Potential monthly savings amount"
+    }
+  },
+  "required": [
+    "type",
+    "title",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

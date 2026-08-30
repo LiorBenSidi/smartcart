@@ -1,0 +1,57 @@
+{
+  "name": "BenchmarkPrice",
+  "type": "object",
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "description": "Product GTIN or ID"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the benchmark"
+    },
+    "region": {
+      "type": "string",
+      "description": "Optional region code"
+    },
+    "chain_id": {
+      "type": "string",
+      "description": "Optional chain ID if benchmark is chain-specific"
+    },
+    "min_price": {
+      "type": "number",
+      "description": "Minimum observed price"
+    },
+    "avg_price": {
+      "type": "number",
+      "description": "Average observed price"
+    },
+    "source": {
+      "type": "string",
+      "default": "aggregated",
+      "description": "Source of benchmark data"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "product_id",
+    "date",
+    "min_price"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "DataCorrection",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "store",
+        "product",
+        "chain"
+      ],
+      "description": "Type of entity being reported"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of the entity"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Name of the entity for easy reference"
+    },
+    "issue_type": {
+      "type": "string",
+      "enum": [
+        "price",
+        "hours",
+        "location",
+        "stock",
+        "other"
+      ],
+      "default": "other"
+    },
+    "description": {
+      "type": "string",
+      "description": "Details about the issue"
+    },
+    "suggested_value": {
+      "type": "string",
+      "description": "Correct value if known"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewed",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "user_id",
+    "entity_type",
+    "entity_id",
+    "issue_type"
+  ]
+}

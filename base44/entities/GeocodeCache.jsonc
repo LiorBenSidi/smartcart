@@ -1,0 +1,47 @@
+{
+  "name": "GeocodeCache",
+  "type": "object",
+  "properties": {
+    "query_hash": {
+      "type": "string",
+      "description": "Hash of the query string for fast lookups"
+    },
+    "query_text": {
+      "type": "string",
+      "description": "Original query text"
+    },
+    "lat": {
+      "type": "number",
+      "description": "Latitude"
+    },
+    "lon": {
+      "type": "number",
+      "description": "Longitude"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Formatted address"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "query_hash",
+    "lat",
+    "lon"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

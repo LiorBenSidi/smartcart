@@ -1,0 +1,106 @@
+{
+  "name": "Store",
+  "type": "object",
+  "properties": {
+    "chain_id": {
+      "type": "string",
+      "relation": {
+        "entity": "Chain",
+        "field": "id"
+      },
+      "description": "Foreign key - references Chain.id"
+    },
+    "external_store_code": {
+      "type": "string",
+      "description": "External store ID from price feed"
+    },
+    "sub_chain_code": {
+      "type": "string",
+      "description": "Sub-chain code"
+    },
+    "name": {
+      "type": "string",
+      "description": "Store name"
+    },
+    "address_line": {
+      "type": "string",
+      "description": "Complete street address"
+    },
+    "city": {
+      "type": "string",
+      "description": "City where store is located"
+    },
+    "postal_code": {
+      "type": "string",
+      "description": "Postal/zip code"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude coordinate"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude coordinate"
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "Store contact phone"
+    },
+    "opening_hours": {
+      "type": "object",
+      "description": "Operating hours by day of week"
+    },
+    "store_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "kosher_certified",
+          "organic_focused",
+          "bulk_items",
+          "religious_friendly",
+          "health_focused",
+          "discount_store",
+          "premium_store",
+          "open_24h"
+        ]
+      },
+      "description": "Special characteristics of the store"
+    },
+    "average_rating": {
+      "type": "number",
+      "description": "Average user rating (1-5)"
+    },
+    "review_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Total number of reviews"
+    }
+  },
+  "required": [
+    "chain_id",
+    "external_store_code"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

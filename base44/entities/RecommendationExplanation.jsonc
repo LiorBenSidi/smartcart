@@ -1,0 +1,45 @@
+{
+  "name": "RecommendationExplanation",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user who received the recommendation"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": [
+        "product",
+        "store",
+        "category"
+      ],
+      "description": "Type of entity being explained"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID of the entity being explained"
+    },
+    "reason_short": {
+      "type": "string",
+      "description": "Concise reason for the recommendation"
+    },
+    "reason_json": {
+      "type": "object",
+      "description": "Detailed JSON data supporting the explanation"
+    }
+  },
+  "required": [
+    "user_id",
+    "entity_type",
+    "entity_id",
+    "reason_short"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

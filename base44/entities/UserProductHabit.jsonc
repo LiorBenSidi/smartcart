@@ -1,0 +1,74 @@
+{
+  "name": "UserProductHabit",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "User email"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Product GTIN or ID"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Product name for display"
+    },
+    "avg_cadence_days": {
+      "type": "number",
+      "description": "Average days between purchases"
+    },
+    "last_purchase_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the product was last purchased"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "Confidence in the habit (0-1)"
+    },
+    "avg_quantity": {
+      "type": "number",
+      "description": "Average quantity purchased per trip"
+    },
+    "purchase_count": {
+      "type": "number",
+      "description": "Total number of times purchased"
+    },
+    "last_calculated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "product_id",
+    "avg_cadence_days",
+    "last_purchase_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_id": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_id": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

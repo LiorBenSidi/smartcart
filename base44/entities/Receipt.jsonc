@@ -1,0 +1,137 @@
+{
+  "name": "Receipt",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "type": "string",
+      "description": "Foreign key - references Store.id"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who uploaded the receipt"
+    },
+    "purchased_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of purchase"
+    },
+    "total_amount": {
+      "type": "number",
+      "description": "Total amount paid"
+    },
+    "currency": {
+      "type": "string",
+      "default": "ILS",
+      "description": "Currency code"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "cash",
+        "credit_card",
+        "debit_card",
+        "mobile_payment",
+        "store_card",
+        "other"
+      ],
+      "description": "Method of payment used"
+    },
+    "raw_receipt_image_url": {
+      "type": "string",
+      "description": "URL to receipt image"
+    },
+    "processing_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processed",
+        "failed"
+      ],
+      "default": "processed",
+      "description": "Status of AI processing"
+    },
+    "processing_error_message": {
+      "type": "string",
+      "description": "Error message if processing failed"
+    },
+    "needs_review": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether the receipt needs user review"
+    },
+    "needs_metadata_review": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether metadata needs review"
+    },
+    "metadata_confidence": {
+      "type": "number",
+      "description": "Confidence score for metadata (0-1)"
+    },
+    "storeName": {
+      "type": "string",
+      "description": "Store name extracted from receipt"
+    },
+    "date": {
+      "type": "string",
+      "description": "Date as string from receipt"
+    },
+    "time": {
+      "type": "string",
+      "description": "Time from receipt"
+    },
+    "address": {
+      "type": "string",
+      "description": "Store address from receipt"
+    },
+    "totalAmount": {
+      "type": "number",
+      "description": "Total amount (for backward compatibility)"
+    },
+    "items": {
+      "type": "array",
+      "description": "Receipt items",
+      "items": {
+        "type": "object"
+      }
+    },
+    "insights": {
+      "type": "array",
+      "description": "AI insights",
+      "items": {
+        "type": "object"
+      }
+    },
+    "summary": {
+      "type": "string",
+      "description": "AI-generated concise summary of the receipt"
+    }
+  },
+  "required": [
+    "purchased_at",
+    "total_amount"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

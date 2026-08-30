@@ -1,0 +1,90 @@
+{
+  "name": "StoreSentiment",
+  "type": "object",
+  "properties": {
+    "store_id": {
+      "type": "string",
+      "relation": {
+        "entity": "Store",
+        "field": "id"
+      },
+      "description": "Foreign key - references Store.id"
+    },
+    "overall_sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "description": "Overall sentiment classification"
+    },
+    "sentiment_score": {
+      "type": "number",
+      "description": "Sentiment score from -1 (negative) to 1 (positive)"
+    },
+    "review_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of reviews analyzed"
+    },
+    "average_rating": {
+      "type": "number",
+      "description": "Average rating from reviews (1-5)"
+    },
+    "positive_reviews": {
+      "type": "number",
+      "default": 0,
+      "description": "Count of positive reviews"
+    },
+    "neutral_reviews": {
+      "type": "number",
+      "default": 0,
+      "description": "Count of neutral reviews"
+    },
+    "negative_reviews": {
+      "type": "number",
+      "default": 0,
+      "description": "Count of negative reviews"
+    },
+    "common_themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Top 5 most mentioned themes across all reviews"
+    },
+    "sentiment_explanations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Brief explanations for sentiment classification of each review"
+    },
+    "last_analyzed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When sentiment was last computed"
+    }
+  },
+  "required": [
+    "store_id"
+  ],
+  "rls": {
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

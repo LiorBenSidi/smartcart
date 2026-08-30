@@ -1,0 +1,67 @@
+{
+  "name": "ReceiptInsight",
+  "type": "object",
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "description": "Foreign key - references Receipt.id"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "warning",
+        "saving",
+        "info",
+        "health",
+        "alternative",
+        "OVERPAY_ITEM",
+        "OVERPAY_RECEIPT",
+        "CHEAPER_CHAIN_AVAILABLE"
+      ],
+      "description": "Type of insight"
+    },
+    "message": {
+      "type": "string",
+      "description": "Insight message"
+    },
+    "explanation_text": {
+      "type": "string",
+      "description": "Detailed explanation with numbers"
+    },
+    "potential_savings": {
+      "type": "number",
+      "description": "Potential savings amount"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence score of this insight (0-1)"
+    },
+    "evidence_json": {
+      "type": "string",
+      "description": "JSON string containing evidence data"
+    },
+    "related_product_id": {
+      "type": "string",
+      "description": "Foreign key - references Product.id (optional)"
+    }
+  },
+  "required": [
+    "receipt_id",
+    "type",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

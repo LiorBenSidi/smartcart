@@ -1,0 +1,28 @@
+{
+  "name": "UserVectorSnapshot",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "vector_type": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "behavior",
+        "hybrid"
+      ]
+    },
+    "vector_json": {
+      "type": "object"
+    },
+    "computed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "vector_type"
+  ]
+}

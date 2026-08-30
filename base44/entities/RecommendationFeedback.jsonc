@@ -1,0 +1,36 @@
+{
+  "name": "RecommendationFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "candidate_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "view",
+        "click",
+        "add_to_cart",
+        "dismiss",
+        "bought_later",
+        "thumbs_up",
+        "thumbs_down"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "run_id",
+    "action"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "RecommendationCandidate",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "candidate_type": {
+      "type": "string",
+      "enum": [
+        "store_chain",
+        "category",
+        "canonical_product"
+      ]
+    },
+    "store_chain_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "canonical_product_id": {
+      "type": "string"
+    },
+    "score": {
+      "type": "number"
+    },
+    "reason_code": {
+      "type": "string"
+    },
+    "rank": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "run_id",
+    "candidate_type",
+    "rank"
+  ]
+}

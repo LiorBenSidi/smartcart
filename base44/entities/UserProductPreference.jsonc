@@ -1,0 +1,38 @@
+{
+  "name": "UserProductPreference",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "product_gtin": {
+      "type": "string"
+    },
+    "product_name": {
+      "type": "string"
+    },
+    "preference": {
+      "type": "string",
+      "enum": [
+        "like",
+        "dislike"
+      ]
+    }
+  },
+  "required": [
+    "user_id",
+    "product_gtin",
+    "preference"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

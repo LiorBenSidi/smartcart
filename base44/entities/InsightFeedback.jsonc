@@ -1,0 +1,35 @@
+{
+  "name": "InsightFeedback",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "ID of the user providing feedback"
+    },
+    "insight_id": {
+      "type": "string",
+      "description": "ID of the Insight entity feedback is related to"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "dismiss",
+        "like"
+      ],
+      "description": "Action taken by the user on the insight"
+    }
+  },
+  "required": [
+    "user_id",
+    "insight_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

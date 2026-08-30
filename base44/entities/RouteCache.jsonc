@@ -1,0 +1,44 @@
+{
+  "name": "RouteCache",
+  "type": "object",
+  "properties": {
+    "route_hash": {
+      "type": "string",
+      "description": "Hash of origin-dest-mode"
+    },
+    "mode": {
+      "type": "string",
+      "description": "driving or walking"
+    },
+    "distance_meters": {
+      "type": "number"
+    },
+    "duration_seconds": {
+      "type": "number"
+    },
+    "geometry_json": {
+      "type": "string",
+      "description": "GeoJSON LineString stringified"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "route_hash",
+    "distance_meters"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

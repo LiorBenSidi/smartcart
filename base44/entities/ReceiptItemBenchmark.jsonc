@@ -1,0 +1,50 @@
+{
+  "name": "ReceiptItemBenchmark",
+  "type": "object",
+  "properties": {
+    "receipt_line_item_id": {
+      "type": "string",
+      "description": "Foreign key to ReceiptItem.id"
+    },
+    "receipt_id": {
+      "type": "string",
+      "description": "Foreign key to Receipt.id"
+    },
+    "benchmark_min_price": {
+      "type": "number",
+      "description": "Benchmark minimum price at purchase time"
+    },
+    "benchmark_avg_price": {
+      "type": "number",
+      "description": "Benchmark average price at purchase time"
+    },
+    "paid_price": {
+      "type": "number",
+      "description": "Price actually paid"
+    },
+    "overpay_amount": {
+      "type": "number",
+      "description": "Amount paid over minimum"
+    },
+    "overpay_percent": {
+      "type": "number",
+      "description": "Percentage paid over minimum"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "receipt_line_item_id",
+    "overpay_amount"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

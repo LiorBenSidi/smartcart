@@ -1,0 +1,31 @@
+{
+  "name": "SimilarUserEdge",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "neighbor_user_id": {
+      "type": "string"
+    },
+    "similarity": {
+      "type": "number"
+    },
+    "based_on": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "behavior",
+        "hybrid"
+      ]
+    },
+    "computed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "neighbor_user_id"
+  ]
+}

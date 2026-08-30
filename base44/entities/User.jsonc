@@ -1,0 +1,13 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "display_name": {
+      "type": "string",
+      "description": "Custom display name for the user"
+    }
+  },
+  "required": [
+    "display_name"
+  ]
+}

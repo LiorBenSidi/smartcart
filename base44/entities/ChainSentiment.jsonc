@@ -1,0 +1,64 @@
+{
+  "name": "ChainSentiment",
+  "type": "object",
+  "properties": {
+    "chain_id": {
+      "type": "string",
+      "relation": {
+        "entity": "Chain",
+        "field": "id"
+      },
+      "description": "The chain being analyzed"
+    },
+    "average_rating": {
+      "type": "number",
+      "description": "Mean rating across all stores in the chain"
+    },
+    "overall_sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "description": "Majority sentiment across stores"
+    },
+    "positive_stores": {
+      "type": "number",
+      "description": "Number of stores with positive sentiment"
+    },
+    "neutral_stores": {
+      "type": "number",
+      "description": "Number of stores with neutral sentiment"
+    },
+    "negative_stores": {
+      "type": "number",
+      "description": "Number of stores with negative sentiment"
+    },
+    "total_stores_analyzed": {
+      "type": "number",
+      "description": "Total stores with sentiment data"
+    },
+    "last_analyzed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "chain_id",
+    "average_rating",
+    "overall_sentiment"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

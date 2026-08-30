@@ -1,0 +1,37 @@
+{
+  "name": "SimilarUserIndex",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "similar_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Hashed/internal IDs of similar users"
+    },
+    "scores_json": {
+      "type": "object"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_id",
+    "similar_user_ids",
+    "scores_json",
+    "updated_at"
+  ],
+  "rls": {
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "write": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}
